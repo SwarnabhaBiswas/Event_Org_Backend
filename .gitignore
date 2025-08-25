@@ -29,6 +29,8 @@ out/
 *.njsproj
 *.sln
 
+create-admin.js
+
 # Coverage
 coverage/
 .nyc_output/
