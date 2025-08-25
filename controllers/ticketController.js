@@ -69,7 +69,34 @@ export const validateTicket = async (req, res) => {
 };
 
 export const confirmAttendance = async (req, res) => {
-  const t = await Ticket.findByIdAndUpdate(req.params.id, { scanned: true }, { new: true });
+  const t = await Ticket.findById(req.params.id);
   if (!t) return res.status(404).json({ message: "Ticket not found" });
+  
+  if (t.status === "unpaid") {
+    return res.status(400).json({ message: "Ticket not paid yet, cannot mark attendance." });
+  }
+  
+  if (t.scanned) {
+    return res.status(400).json({ message: "Ticket already marked as present." });
+  }
+  
+  t.scanned = true;
+  await t.save();
+  
   res.json({ message: `${t.name} marked as present` });
 };
+
+export const markAbsent = async (req, res) => {
+  const t = await Ticket.findById(req.params.id);
+  if (!t) return res.status(404).json({ message: "Ticket not found" });
+
+  if (!t.scanned) {
+    return res.status(400).json({ message: "Ticket is already marked absent" });
+  }
+
+  t.scanned = false;
+  await t.save();
+  res.json({ message: `${t.name} marked as absent` });
+};
+
+

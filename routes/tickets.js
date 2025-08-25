@@ -6,7 +6,8 @@ import {
   updateTicket,
   deleteTicket,
   validateTicket,
-  confirmAttendance
+  confirmAttendance,
+  markAbsent
 } from "../controllers/ticketController.js";
 import protect from "../middleware/authMiddleware.js";
 
@@ -19,5 +20,7 @@ router.put("/:id", protect, updateTicket);
 router.delete("/:id", protect, deleteTicket);
 router.post("/validate", protect, validateTicket);
 router.post("/confirm/:id", protect, confirmAttendance);
+router.put('/absent/:id', protect, markAbsent);
+
 
 export default router;
